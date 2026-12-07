@@ -1,0 +1,118 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
+
+/*
+  Vero design tokens: light product theme, locked page-wide.
+
+  Paper white, ink typography, Geist display, one deep verification-green
+  accent. Soft palette tints back bento tiles; amber and rose stay reserved
+  for semantic meaning (audit routes, sorry). The language palette
+  (dafny/verus/coq/python) is categorical and contrast-checked against the
+  white surface.
+  Radius rule: bento tiles 24px (rounded-tile), panes 12px (rounded-pane),
+  controls 8px (rounded-ctl), primary CTA buttons full pills.
+*/
+@theme {
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --color-paper: #ffffff;
+  --color-paper-dim: #f6f7f8; /* code panes, chips, table heads */
+
+  --color-ink: #191d23; /* headings, strong text, dark tiles */
+  --color-body: #2e343c; /* prose */
+  --color-muted: #5b6470; /* secondary text */
+  --color-faint: #79828e; /* large or non-essential text only */
+
+  --color-line: #e6e8eb;
+  --color-line-strong: #d3d7dc;
+
+  --color-accent: #0e7355;
+  --color-amber: #8f6a1e;
+  --color-rose: #b4425e;
+
+  --color-dafny: #316ca5;
+  --color-verus: #9b5824;
+  --color-coq: #6d5398;
+  --color-python: #8a701a;
+
+  /* bento tile tints, derived from the palette hues */
+  --color-tint-green: #ebf4ef;
+  --color-tint-blue: #edf3f9;
+  --color-tint-amber: #f7f1e2;
+  --color-tint-violet: #f1eef7;
+
+  --radius-tile: 24px;
+  --radius-pane: 12px;
+  --radius-ctl: 8px;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-body);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+pre,
+code {
+  font-feature-settings:
+    'liga' 0,
+    'calt' 0;
+}
+
+::selection {
+  background-color: rgb(14 115 85 / 0.16);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Lean code token colors (on paper-dim panes) */
+.tok-kw {
+  color: #23579c;
+}
+.tok-ty {
+  color: #40495a;
+}
+.tok-spec {
+  color: #0e7355;
+}
+.tok-op {
+  color: #6a4fa3;
+}
+.tok-num {
+  color: #8a651c;
+}
+.tok-str {
+  color: #8a651c;
+}
+.tok-cm {
+  color: #8b949e;
+}
+.tok-sorry {
+  color: #b4425e;
+  font-weight: 600;
+}
+.tok-marker {
+  color: #8b949e;
+}
+.tok-attn {
+  color: #8f6a1e;
+}

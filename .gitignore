@@ -16,6 +16,8 @@ eggs/
 .eggs/
 lib/
 lib64/
+# website/src/lib is Vite/React source, not a Python build dir; the broad lib/ rule above must not catch it
+!website/src/lib/
 parts/
 sdist/
 var/
